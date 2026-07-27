@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  /* Design tokens — مكتب الشعلة العقارية */
+  --ink: #14171c;        /* charcoal ink — depth, not pure black */
+  --bone: #f7f5f1;       /* warm bone surface */
+  --gold: #b8935b;       /* brass gold accent — signature color */
+  --gold-soft: #d9c4a0;
+  --slate: #2b3a42;      /* deep slate secondary */
+  --text: #1c1f23;
+  --text-muted: #5b6168;
+  --line: #e4e0d8;
+
+  --background: var(--bone);
+  --foreground: var(--text);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-display: var(--font-plex-arabic);
+  --font-body: var(--font-tajawal);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-tajawal), sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-plex-arabic), sans-serif;
+}
+
+/* Signature element: a minimal seal motif referencing the official
+   property deed (صك) — used sparingly as a corner mark. */
+.seal {
+  position: relative;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid var(--gold);
+  border-radius: 9999px;
+}
+.seal::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--gold-soft);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
